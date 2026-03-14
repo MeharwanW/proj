@@ -46,7 +46,6 @@ namespace DA
                 {
                     codigo = producto.Codigo,
                     variedad_id = producto.VariedadId,
-                    unidad_id = producto.UnidadId,          // ✅ FIX
                     nombre_producto = producto.NombreProducto,
                     descripcion = producto.Descripcion,
                     precio_base = producto.PrecioBase,
@@ -62,7 +61,6 @@ namespace DA
 
             return resultado;
         }
-
 
         public async Task<int> Editar(int productoId, ProductoRequest producto)
         {
@@ -75,7 +73,6 @@ namespace DA
                     producto_id = productoId,
                     codigo = producto.Codigo,
                     variedad_id = producto.VariedadId,
-                    unidad_id = producto.UnidadId,          // ✅ FIX
                     nombre_producto = producto.NombreProducto,
                     descripcion = producto.Descripcion,
                     precio_base = producto.PrecioBase,
@@ -92,17 +89,18 @@ namespace DA
             return resultado;
         }
 
-        public async Task Eliminar(int productoId)
+        public async Task<int> Eliminar(int productoId)
         {
             await VerificarProductoExiste(productoId);
 
-            await _sqlConnection.ExecuteAsync(
+            var resultado = await _sqlConnection.ExecuteScalarAsync<int>(
                 "EliminarProducto",
                 new { producto_id = productoId },
                 commandType: CommandType.StoredProcedure
             );
-        }
 
+            return resultado;
+        }
 
         private async Task VerificarProductoExiste(int productoId)
         {

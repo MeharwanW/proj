@@ -12,6 +12,7 @@
     </div>
 
     <div class="grid" style="margin-top:14px;">
+        <!-- Existing Ciclos card -->
         <div class="card kpi">
             <div class="kpiTop">
                 <div class="muted kpiLabel">Ciclos activos</div>
@@ -30,6 +31,16 @@
             <div class="muted kpiHint">Revisa stock bajo y notificaciones</div>
         </div>
 
+       
+        <div class="card kpi">
+            <div class="kpiTop">
+                <div class="muted kpiLabel">Checklist hoy</div>
+                <span class="kpiIcon">✅</span>
+            </div>
+            <div class="kpiValue" id="kpiChecklist">—</div>
+            <div class="muted kpiHint" id="kpiChecklistHint">Tareas completadas</div>
+        </div>
+      
         <div class="card kpi">
             <div class="kpiTop">
                 <div class="muted kpiLabel">Consumos hoy</div>
@@ -65,20 +76,7 @@
             </div>
         </button>
     </div>
-    <div class="card" style="margin-top:14px;">
-        <div class="row" style="justify-content:space-between; align-items:flex-end;">
-            <div>
-                <h3>Incidencias de plagas</h3>
-                <div class="muted" id="plagasMiniHint">Últimos 30 días</div>
-            </div>
 
-            <a class="link" href="#" id="goPlagas">Ver detalle ↗</a>
-        </div>
-
-        <div class="chart-wrap mini">
-            <canvas id="chartPlagasInicio"></canvas>
-        </div>
-    </div>
     <div class="card" style="margin-top:14px;">
         <div class="row" style="justify-content:space-between;">
             <div>
